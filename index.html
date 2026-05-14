@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Martina Presotto — Product Manager & Data Strategist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --cream-dark: #F0EBE0;
+    --ink: #1C1510;
+    --ink-light: #4A3F34;
+    --gold: #B08030;
+    --gold-light: #C9962A;
+    --gold-pale: #F5EDD8;
+    --muted: #7A6E63;
+    --border: rgba(28,21,16,0.12);
+    --border-strong: rgba(176,128,48,0.3);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 4rem;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--ink-light);
+    margin-bottom: 2rem;
+    letter-spacing: 0.02em;
+  }
+  .hero-desc {
+    font-size: 0.95rem;
+    color: var(--ink-light);
+    line-height: 1.8;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: var(--ink);
+    color: var(--cream);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-primary:hover { background: var(--gold); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border: 1px solid var(--border-strong);
+    color: var(--gold);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--gold-pale); }
+
+  .hero-right {
+    position: relative;
+    background: var(--cream-dark);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, var(--gold-pale) 0%, var(--cream-dark) 60%);
+  }
+  .hero-visual {
+    position: relative; z-index: 1;
+    text-align: center;
+    padding: 2rem;
+  }
+  .hero-monogram {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11rem;
+    font-weight: 300;
+    color: rgba(176,128,48,0.18);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    user-select: none;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%,-50%);
+  }
+  .hero-stats {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: var(--border);
+    border: 0.5px solid var(--border);
+    width: 340px;
+  }
+  .stat-box {
+    background: var(--cream);
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 0.35rem;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-brands {
+    position: absolute; bottom: 3rem; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: center;
+    gap: 2.5rem; flex-wrap: wrap; padding: 0 2rem;
+  }
+  .brand-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0.7;
+  }
+  .brand-sep { color: var(--border-strong); font-size: 0.9rem; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 0; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 4rem; }
+
+  .section-label {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 3.5rem;
+  }
+  .section-label::before {
+    content: '';
+    display: block; width: 2.5rem; height: 1px;
+    background: var(--gold);
+  }
+  .section-label span {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--ink); color: var(--cream); }
+  #about .section-label::before { background: var(--gold); }
+  #about .section-label span { color: var(--gold); }
+  #about .section-title { color: var(--cream); }
+  #about .section-title em { color: var(--gold-light); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 1.05rem;
+    color: rgba(250,247,242,0.75);
+    line-height: 1.85;
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+  }
+  .about-text p strong {
+    color: var(--cream);
+    font-weight: 500;
+  }
+  .about-aside { padding-top: 0.5rem; }
+  .lang-list { list-style: none; margin-bottom: 2.5rem; }
+  .lang-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.65rem 0;
+    border-bottom: 0.5px solid rgba(250,247,242,0.1);
+    font-size: 0.9rem;
+  }
+  .lang-name { color: var(--cream); font-weight: 400; }
+  .lang-level {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .cert-list { list-style: none; }
+  .cert-item {
+    padding: 0.65rem 0;
+    border-bottom: 0.5px solid rgba(250,247,242,0.1);
+    font-size: 0.85rem;
+  }
+  .cert-name { color: var(--cream); font-weight: 400; }
+  .cert-org { color: rgba(250,247,242,0.45); font-size: 0.78rem; display: block; }
+
+  /* ── EXPERTISE ── */
+  #expertise { background: var(--cream); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+  }
+  .skill-card {
+    background: var(--cream);
+    padding: 2.25rem 2rem;
+    transition: background 0.2s;
+  }
+  .skill-card:hover { background: var(--gold-pale); }
+  .skill-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--gold);
+  }
+  .skill-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+  .skill-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .skill-tags {
+    margin-top: 1rem;
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border: 0.5px solid var(--border-strong);
+    color: var(--gold);
+    background: var(--gold-pale);
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--cream-dark); }
+  .exp-timeline { position: relative; }
+  .exp-timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0.4rem; bottom: 0;
+    width: 1px; background: var(--border-strong);
+  }
+  .exp-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2.5rem;
+    padding: 0 0 3.5rem 2.5rem;
+    position: relative;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute; left: -4px; top: 0.45rem;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--cream-dark);
+  }
+  .exp-meta { padding-top: 0.1rem; }
+  .exp-period {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.35rem;
+  }
+  .exp-location {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .exp-content {}
+  .exp-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.1rem;
+  }
+  .exp-company {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--ink-light);
+    line-height: 1.7;
+    margin-bottom: 0.5rem;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute; left: 0;
+    color: var(--gold); font-size: 0.8rem;
+  }
+
+  /* ── AI PROJECTS ── */
+  #ai-projects { background: var(--cream); }
+  .ai-intro {
+    font-size: 1rem;
+    color: var(--ink-light);
+    max-width: 580px;
+    margin-bottom: 3rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+  }
+  .project-card {
+    background: var(--cream);
+    padding: 2.25rem;
+    display: flex; flex-direction: column;
+    transition: background 0.2s;
+  }
+  .project-card:hover { background: var(--gold-pale); }
+  .project-status {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .project-status.built { color: #3A7D44; }
+  .project-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: rgba(176,128,48,0.2);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .project-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 0.84rem;
+    color: var(--muted);
+    line-height: 1.7;
+    flex: 1;
+    margin-bottom: 1.25rem;
+  }
+  .project-stack {
+    display: flex; flex-wrap: wrap; gap: 0.35rem;
+    margin-bottom: 1.25rem;
+  }
+  .stack-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.25rem 0.5rem;
+    background: var(--gold-pale);
+    color: var(--gold);
+    border: 0.5px solid rgba(176,128,48,0.25);
+  }
+  .project-link {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .project-link:hover { color: var(--gold); }
+  .project-link::after { content: '→'; }
+
+  .ai-disclaimer {
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--gold);
+    background: var(--gold-pale);
+    font-size: 0.82rem;
+    color: var(--ink-light);
+    line-height: 1.65;
+  }
+  .ai-disclaimer strong { color: var(--ink); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--ink); color: var(--cream); }
+  #contact .section-label::before { background: var(--gold); }
+  #contact .section-label span { color: var(--gold); }
+  #contact .section-title { color: var(--cream); }
+  #contact .section-title em { color: var(--gold-light); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-text {
+    font-size: 1rem;
+    color: rgba(250,247,242,0.65);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+  .contact-links { list-style: none; }
+  .contact-link-item {
+    border-bottom: 0.5px solid rgba(250,247,242,0.1);
+  }
+  .contact-link-item a {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 0;
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .contact-link-item a:hover { color: var(--gold); }
+  .contact-link-item a span:last-child { opacity: 0.35; font-size: 1rem; }
+  .contact-link-item a:hover span:last-child { opacity: 1; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0F0C09;
+    color: rgba(250,247,242,0.3);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 8rem 1.5rem 4rem; }
+    .container { padding: 0 1.5rem; }
+    section { padding: 4rem 0; }
+    .about-grid,
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .skills-grid,
+    .projects-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .exp-timeline::before { display: none; }
+    .exp-item { padding-left: 0; }
+    .exp-item::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">MP</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#ai-projects">AI Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left fade-in">
+    <p class="hero-eyebrow">Product Manager · Data Strategist · Amazon Alumna</p>
+    <h1 class="hero-name">Martina<br><em>Presotto</em></h1>
+    <p class="hero-role">Turning data into decisions,<br>platforms into experiences.</p>
+    <p class="hero-desc">
+      6+ years inside Amazon's global operations — building products used by 10,000+ users,
+      launching cross-EU platform features, and translating complex data into business growth.
+      Now applying that depth to ambitious brands.
+    </p>
+    <div class="hero-cta">
+      <a href="#ai-projects" class="btn-primary">View AI Projects</a>
+      <a href="https://linkedin.com/in/martina-presotto" target="_blank" class="btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-monogram">MP</div>
+    <div class="hero-stats fade-in" style="transition-delay:0.2s">
+      <div class="stat-box">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Years at Amazon</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">10K+</div>
+        <div class="stat-label">Users Served</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Languages</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">Pan‑EU</div>
+        <div class="stat-label">Platform Scope</div>
+      </div>
+    </div>
+    <div class="hero-brands">
+      <span class="brand-tag">Amazon</span>
+      <span class="brand-sep">·</span>
+      <span class="brand-tag">Microsoft</span>
+      <span class="brand-sep">·</span>
+      <span class="brand-tag">Honeywell</span>
+      <span class="brand-sep">·</span>
+      <span class="brand-tag">LVMH</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label"><span>About</span></div>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <h2 class="section-title">Amazon insider.<br><em>Strategic operator.</em></h2>
+        <p>
+          I spent over six years embedded inside Amazon's global machinery — starting as an HR administrator
+          and growing through product support into full product management, owning a platform that
+          <strong>serves 10,000+ internal users worldwide</strong>.
+        </p>
+        <p>
+          My edge is rare: I combine <strong>deep platform knowledge</strong> (the kind that only comes from
+          operating inside Amazon at scale) with <strong>data fluency</strong> (SQL, Tableau, KPI architecture)
+          and <strong>cross-functional leadership</strong> across Engineering, Finance, and Operations
+          stakeholders globally.
+        </p>
+        <p>
+          Away from product, I hold a first-level Wine Sommelier certification — a discipline that sharpened
+          my appreciation for quality signals, consumer experience, and the stories brands tell through
+          product. It informs how I think about <strong>luxury, selection, and customer obsession</strong>.
+        </p>
+      </div>
+      <div class="about-aside fade-in" style="transition-delay:0.15s">
+        <p style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;font-weight:500;">Languages</p>
+        <ul class="lang-list">
+          <li class="lang-item"><span class="lang-name">Italian</span><span class="lang-level">Native</span></li>
+          <li class="lang-item"><span class="lang-name">English</span><span class="lang-level">C1 — Fluent</span></li>
+          <li class="lang-item"><span class="lang-name">Spanish</span><span class="lang-level">C1 — Fluent</span></li>
+          <li class="lang-item"><span class="lang-name">French</span><span class="lang-level">C1 — Fluent</span></li>
+        </ul>
+        <p style="font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;font-weight:500;margin-top:2rem;">Certifications</p>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <span class="cert-name">Architecting on AWS</span>
+            <span class="cert-org">Amazon Web Services · 2024</span>
+          </li>
+          <li class="cert-item">
+            <span class="cert-name">Operations, Supply Chain & Corporate Branding</span>
+            <span class="cert-org">LVMH · 2024</span>
+          </li>
+          <li class="cert-item">
+            <span class="cert-name">Wine Sommelier — 1st Level</span>
+            <span class="cert-org">Assosommelier, Verona · 2024</span>
+          </li>
+          <li class="cert-item">
+            <span class="cert-name">Data Analysis for Management</span>
+            <span class="cert-org">London School of Economics · 2021</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="container">
+    <div class="section-label"><span>Expertise</span></div>
+    <h2 class="section-title fade-in">What I bring<br><em>to the table.</em></h2>
+    <div class="skills-grid fade-in" style="transition-delay:0.1s">
+      <div class="skill-card">
+        <div class="skill-icon">◈</div>
+        <div class="skill-title">Product Management</div>
+        <div class="skill-desc">End-to-end ownership from 0→1. Roadmap definition, stakeholder alignment, launch, and post-launch performance monitoring. Proven across global, complex platforms.</div>
+        <div class="skill-tags">
+          <span class="tag">Roadmaps</span>
+          <span class="tag">Jira</span>
+          <span class="tag">Agile</span>
+          <span class="tag">UAT</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">◉</div>
+        <div class="skill-title">Data Analytics</div>
+        <div class="skill-desc">SQL and Tableau fluency to surface operational insights, build KPI dashboards, identify defect patterns, and translate raw data into executive-ready recommendations.</div>
+        <div class="skill-tags">
+          <span class="tag">SQL</span>
+          <span class="tag">Tableau</span>
+          <span class="tag">Google Analytics</span>
+          <span class="tag">SEO</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">◇</div>
+        <div class="skill-title">Stakeholder Leadership</div>
+        <div class="skill-desc">Managing Pan-EU vendor and internal stakeholder ecosystems across Finance, Engineering, Legal, and Customer Support — in four languages, across multiple time zones.</div>
+        <div class="skill-tags">
+          <span class="tag">Pan-EU</span>
+          <span class="tag">Vendor Mgmt</span>
+          <span class="tag">Escalations</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">▽</div>
+        <div class="skill-title">Voice of Customer</div>
+        <div class="skill-desc">Synthesising VoC feedback at scale to identify product gaps and translate customer signals into actionable improvement backlogs. Deep empathy for end-user experience.</div>
+        <div class="skill-tags">
+          <span class="tag">VoC</span>
+          <span class="tag">Customer Obsession</span>
+          <span class="tag">NPS</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">△</div>
+        <div class="skill-title">Supply Chain & Operations</div>
+        <div class="skill-desc">Operational excellence mindset built through years of Amazon supply chain exposure — gap analysis, benchmarking, defect reduction, and process optimisation.</div>
+        <div class="skill-tags">
+          <span class="tag">Supply Chain</span>
+          <span class="tag">Ops Excellence</span>
+          <span class="tag">KPIs</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">◎</div>
+        <div class="skill-title">Amazon Ecosystem</div>
+        <div class="skill-desc">Insider knowledge of Amazon's platform architecture, seller/vendor dynamics, advertising ecosystem, and the Brand Specialist operational model. An advantage brands can't hire elsewhere.</div>
+        <div class="skill-tags">
+          <span class="tag">Marketplace</span>
+          <span class="tag">Advertising</span>
+          <span class="tag">Brand Specialist</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-label"><span>Experience</span></div>
+    <h2 class="section-title fade-in">A career built<br><em>inside the machine.</em></h2>
+    <div class="exp-timeline">
+
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-period">Mar 2025 — Jan 2026</div>
+          <div class="exp-location">Seattle, WA, USA</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Product Manager — Tech (PXT)</div>
+          <div class="exp-company">Amazon</div>
+          <ul class="exp-bullets">
+            <li>Owned the full product lifecycle for a platform serving 10,000+ users globally, from strategy and roadmap definition through launch and performance monitoring.</li>
+            <li>Leveraged SQL and Tableau to identify operational performance gaps, prioritise improvements, and report on platform KPIs including adoption, defect rates, and user satisfaction.</li>
+            <li>Drove the launch of a net-new product feature (2PR) end-to-end: scoped requirements, managed the roadmap, and measured post-launch success metrics.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-period">Jan 2024 — Feb 2025</div>
+          <div class="exp-location">Milan, Italy</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Product Manager — Tech (PXT)</div>
+          <div class="exp-company">Amazon</div>
+          <ul class="exp-bullets">
+            <li>Synthesised Voice of Customer feedback from internal stakeholders across EU markets to identify product gaps and improvement opportunities.</li>
+            <li>Coordinated cross-functional delivery teams across Engineering, Finance, and Customer Support to plan and execute Pan-EU platform launches.</li>
+            <li>Produced performance reporting, UAT documentation, and post-launch analysis in a structured, data-led format for senior stakeholders.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-period">Dec 2022 — Dec 2023</div>
+          <div class="exp-location">Milan, Italy</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Senior Product Support Analyst (PXT)</div>
+          <div class="exp-company">Amazon</div>
+          <ul class="exp-bullets">
+            <li>Monitored platform performance metrics daily, proactively flagging issues to build operational vigilance for KPI-driven vendor management.</li>
+            <li>Acted as subject matter expert for internal customers across multiple EU countries, delivering process improvements that reduced operational defects.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-period">May 2020 — Nov 2022</div>
+          <div class="exp-location">Prague, Czech Republic</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Product Support Analyst (PXT)</div>
+          <div class="exp-company">Amazon</div>
+          <ul class="exp-bullets">
+            <li>Used SQL (MySQL) daily to query operational data, investigate performance issues, and generate insights for EU business teams.</li>
+            <li>Led end-to-end rollout of new platform features globally — requirements gathering, UAT, training, and go-live.</li>
+            <li>Managed projects in an Agile environment via Jira, coordinating with cross-functional teams across EU to deliver on time and within scope.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item fade-in">
+        <div class="exp-meta">
+          <div class="exp-period">Feb 2019 — Apr 2020</div>
+          <div class="exp-location">Prague, Czech Republic</div>
+        </div>
+        <div class="exp-content">
+          <div class="exp-role">Product & Data Analyst</div>
+          <div class="exp-company">Honeywell</div>
+          <ul class="exp-bullets">
+            <li>Built and maintained Tableau dashboards to track business performance data, delivering data-driven recommendations to senior stakeholders.</li>
+            <li>Managed global technology implementations and testing across multiple countries, developing a multinational project management skillset.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AI PROJECTS -->
+<section id="ai-projects">
+  <div class="container">
+    <div class="section-label"><span>AI Projects</span></div>
+    <h2 class="section-title fade-in">Applied AI at the<br><em>intersection of data & product.</em></h2>
+    <p class="ai-intro fade-in">
+      Combining my Amazon platform expertise with modern AI tooling to build practical tools
+      for e-commerce brands, product teams, and multilingual market intelligence.
+    </p>
+    <div class="projects-grid fade-in" style="transition-delay:0.1s">
+
+      <div class="project-card">
+        <div class="project-status">In Development</div>
+        <div class="project-number">01</div>
+        <div class="project-title">Amazon VoC Synthesiser</div>
+        <div class="project-desc">
+          An LLM-powered tool that ingests customer reviews, seller feedback, and internal VoC reports, 
+          then structures them into PM-ready product briefs: top pain points, feature requests, 
+          sentiment trends, and a prioritised backlog draft — in minutes, not weeks.
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">Claude API</span>
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Streamlit</span>
+          <span class="stack-tag">Pandas</span>
+        </div>
+        <a href="#" class="project-link">View Case Study</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-status">In Development</div>
+        <div class="project-number">02</div>
+        <div class="project-title">EU Multilingual Brand Monitor</div>
+        <div class="project-desc">
+          A real-time monitoring tool that tracks brand and product mentions across Italian, English, 
+          Spanish, and French-language sources, surfaces sentiment shifts, and generates weekly 
+          digest reports for pan-EU brand managers — leveraging my native fluency in all four markets.
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">Claude API</span>
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">RSS / Web Scraping</span>
+          <span class="stack-tag">Tableau</span>
+        </div>
+        <a href="#" class="project-link">View Case Study</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-status">In Development</div>
+        <div class="project-number">03</div>
+        <div class="project-title">Seller Intelligence Dashboard</div>
+        <div class="project-desc">
+          A data product for Amazon sellers that combines SQL-driven sales analytics with AI-generated 
+          strategic commentary: competitor gap analysis, pricing opportunity signals, listing quality 
+          scores, and AI-written action plans — all in a clean Tableau-connected dashboard.
+        </div>
+        <div class="project-stack">
+          <span class="stack-tag">Claude API</span>
+          <span class="stack-tag">SQL</span>
+          <span class="stack-tag">Tableau</span>
+          <span class="stack-tag">AWS</span>
+        </div>
+        <a href="#" class="project-link">View Case Study</a>
+      </div>
+
+    </div>
+    <div class="ai-disclaimer fade-in">
+      <strong>Why these projects?</strong> Each one sits at the exact intersection of my existing strengths —
+      Amazon marketplace knowledge, data analytics, multilingual reach, and VoC methodology —
+      and pairs them with LLM APIs to build tools that would take traditional analysts weeks to run manually.
+      These are not toy demos; they are production-oriented tools targeting real brand and seller pain points.
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label"><span>Contact</span></div>
+    <div class="contact-grid">
+      <div class="fade-in">
+        <h2 class="section-title">Let's build<br><em>something together.</em></h2>
+        <p class="contact-text">
+          Open to product management, strategic brand, or e-commerce roles where deep 
+          Amazon expertise and a data-first mindset create a genuine edge.
+          Based in Madrid — open to relocation and remote.
+        </p>
+      </div>
+      <div class="fade-in" style="transition-delay:0.15s">
+        <ul class="contact-links">
+          <li class="contact-link-item">
+            <a href="mailto:martinapresotto@libero.it">
+              <span>martinapresotto@libero.it</span>
+              <span>↗</span>
+            </a>
+          </li>
+          <li class="contact-link-item">
+            <a href="https://linkedin.com/in/martina-presotto" target="_blank">
+              <span>LinkedIn Profile</span>
+              <span>↗</span>
+            </a>
+          </li>
+          <li class="contact-link-item">
+            <a href="tel:+393395824264">
+              <span>+39 339 582 4264</span>
+              <span>↗</span>
+            </a>
+          </li>
+          <li class="contact-link-item">
+            <a href="#hero">
+              <span>Download CV (PDF)</span>
+              <span>↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Martina Presotto · Madrid, Spain · martinapresotto.com</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
